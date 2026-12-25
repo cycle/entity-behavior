@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/cycle/entity-behavior/compare/1.8.0...1.8.1) (2026-12-25)
+
+
+### Dependencies
+
+* require cycle/testing ^1.0 ([64aa55c](https://github.com/cycle/entity-behavior/commit/64aa55c4b08f52e2550c89feff6787ec8a1b9da3))
+
 ## [1.8.0](https://github.com/cycle/entity-behavior/compare/1.7.1...1.8.0) (2026-11-21)
 
 
