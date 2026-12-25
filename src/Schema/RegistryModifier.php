@@ -47,7 +47,10 @@ class RegistryModifier
 
     protected FieldMap $fields;
     protected AbstractTable $table;
+
+    /** @var Entity<object> */
     protected Entity $entity;
+
     protected Defaults $defaults;
 
     public function __construct(Registry $registry, string $role)

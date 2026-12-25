@@ -105,9 +105,6 @@
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$rule]]></code>
     </MixedArgumentTypeCoercion>
-    <MixedAssignment>
-      <code><![CDATA[$defaultHandlers]]></code>
-    </MixedAssignment>
   </file>
   <file src="src/SoftDelete.php">
     <PropertyNotSetInConstructor>
