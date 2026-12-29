@@ -7,7 +7,7 @@ Please make sure that the following requirements are satisfied before submitting
 * `declare(strict_types=1);` is mandatory
 * Your code must include tests
 
-> Use our discord server to check for the advice or suggestion https://discord.gg/FZ9BCWg
+> Use our discord server to check for the advice or suggestion https://discord.gg/spiralphp
 
 ## Testing Cycle ORM Entity Behavior
 Tests run on [Testo](https://github.com/php-testo/testo) through the `cycle/testing` harness: `tests/Unit` needs no
@@ -37,7 +37,7 @@ composer db:down
 If you want to help but don't know where to start:
 
 * TODOs
-* Updating to latest dev-dependencies (PHPUnit, Mockery, etc)
+* Updating to latest dev-dependencies
 * Quality recommendations and improvements
 * Check [Open Issues](https://github.com/cycle/entity-behavior/issues)
 * More tests are always welcome
@@ -48,8 +48,7 @@ Feel free to propose any ideas related to architecture, docs (___docs are never 
 > Original guide author is not a native English speaker, feel free to create PR for any text corrections.
 
 ## Critical/Security Issues
-If you found something which shouldn't be there or a bug which opens a security hole please let me know immediately by email
-[team@spiralscout.com](mailto:team@spiralscout.com)
+Report security issues privately, never in public issues: see the [security policy](https://github.com/cycle/.github/blob/main/.github/SECURITY.md).
 
 ## Official Support
 Cycle ORM Entity Behavior are maintained by [Spiral Scout](https://spiralscout.com/).

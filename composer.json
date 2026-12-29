@@ -1,33 +1,43 @@
 {
     "name": "cycle/entity-behavior",
-    "description": "Provides a collection of attributes that add behaviors to Cycle ORM entities",
     "type": "library",
-    "license": "MIT",
+    "description": "Provides a collection of attributes that add behaviors to Cycle ORM entities",
+    "keywords": [
+        "cycle",
+        "orm",
+        "entity",
+        "behavior",
+        "timestamps",
+        "soft-delete",
+        "optimistic-lock",
+        "hooks"
+    ],
     "homepage": "https://cycle-orm.dev",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Anton Titov",
+            "homepage": "https://github.com/wolfy-j"
+        },
+        {
+            "name": "Aleksei Gagarin",
+            "homepage": "https://github.com/roxblnfk"
+        },
+        {
+            "name": "Pavel Butchnev",
+            "homepage": "https://github.com/butschster"
+        },
+        {
+            "name": "Maksim Smakouz",
+            "homepage": "https://github.com/msmakouz"
+        }
+    ],
     "support": {
         "issues": "https://github.com/cycle/entity-behavior/issues",
         "source": "https://github.com/cycle/entity-behavior",
-        "docs": "https://cycle-orm.dev/docs",
+        "docs": "https://cycle-orm.dev/docs/entity-behaviors-install",
         "chat": "https://discord.gg/spiralphp"
     },
-    "authors": [
-        {
-            "name": "Anton Titov (wolfy-j)",
-            "email": "wolfy-j@spiralscout.com"
-        },
-        {
-            "name": "Aleksei Gagarin (roxblnfk)",
-            "email": "alexey.gagarin@spiralscout.com"
-        },
-        {
-            "name": "Pavel Butchnev (butschster)",
-            "email": "pavel.buchnev@spiralscout.com"
-        },
-        {
-            "name": "Maksim Smakouz (msmakouz)",
-            "email": "maksim.smakouz@spiralscout.com"
-        }
-    ],
     "funding": [
         {
             "type": "github",
