@@ -29,6 +29,7 @@ composer db:up              # or: composer db:up -- mysql
 composer test               # every suite; drivers whose server is down are skipped
 composer test:mysql         # also test:postgres, test:sqlserver
 composer test:mariadb       # opt-in: start it first with composer db:up -- mariadb
+composer test:oracle        # opt-in: start it first with composer db:up -- oracle
 composer db:down
 ```
 
