@@ -48,7 +48,7 @@ class RegistryModifier
     protected FieldMap $fields;
     protected AbstractTable $table;
 
-    /** @var Entity<object> */
+    /** @var Entity<*> */
     protected Entity $entity;
 
     protected Defaults $defaults;
