@@ -37,7 +37,7 @@
     "require": {
         "php": ">=8.2",
         "psr/event-dispatcher": "^1",
-        "cycle/database": "^2.24",
+        "cycle/database": "^2.25",
         "cycle/orm": "^2.19",
         "cycle/schema-builder": "^2.13",
         "psr/container": "^1.1|^2.0",
@@ -100,6 +100,10 @@
         ],
         "test:mysql": "testo --suite=Feature/MySQL --suite=Regression/MySQL",
         "test:new-case": "cycle-testing new-case --template=orm-behaviors",
+        "test:oracle": [
+            "@putenv DB_DRIVERS=oracle",
+            "testo --suite=Feature/Oracle --suite=Regression/Oracle"
+        ],
         "test:postgres": "testo --suite=Feature/Postgres --suite=Regression/Postgres",
         "test:sqlite": "testo --suite=Feature/SQLite --suite=Regression/SQLite",
         "test:sqlserver": "testo --suite=Feature/SQLServer --suite=Regression/SQLServer",

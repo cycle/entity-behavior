@@ -188,8 +188,8 @@ final class ListenerTest extends ListenerTestCase
                 'version_microtime' => 'string',
                 'version_custom' => 'int,nullable',
                 'content' => 'string,nullable',
-                'author_first_name' => 'string',
-                'author_last_name' => 'string',
+                'author_first_name' => 'string,nullable', // Oracle reads the empty default as NULL
+                'author_last_name' => 'string,nullable',
             ],
         );
 
