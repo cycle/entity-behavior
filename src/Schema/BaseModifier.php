@@ -11,12 +11,16 @@ use Cycle\Schema\SchemaModifierInterface;
 
 abstract class BaseModifier implements SchemaModifierInterface
 {
+    /** @psalm-suppress PropertyNotSetInConstructor cycle/schema-builder sets the role through withRole() */
     protected string $role;
 
+    #[\Override]
     public function compute(Registry $registry): void {}
 
+    #[\Override]
     public function render(Registry $registry): void {}
 
+    #[\Override]
     final public function withRole(string $role): static
     {
         $clone = clone $this;
@@ -24,6 +28,7 @@ abstract class BaseModifier implements SchemaModifierInterface
         return $clone;
     }
 
+    #[\Override]
     final public function modifySchema(array &$schema): void
     {
         // todo: compare with default constructor values

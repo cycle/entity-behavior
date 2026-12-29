@@ -15,11 +15,13 @@ use Cycle\ORM\Entity\Behavior\Hook;
 use Cycle\ORM\Entity\Behavior\OptimisticLock;
 use Cycle\ORM\Entity\Behavior\Schema\BaseModifier;
 use Cycle\ORM\Entity\Behavior\SoftDelete;
+use Cycle\ORM\Entity\Behavior\Tests\Fixtures\AuditService;
 use Cycle\ORM\Entity\Behavior\Tests\Fixtures\EventListener\Post;
 use Cycle\ORM\Entity\Behavior\UpdatedAt;
 use Cycle\ORM\Heap\Node;
 use Cycle\ORM\Heap\State;
 use Cycle\ORM\ORMInterface;
+use Cycle\ORM\Schema;
 use Cycle\ORM\SchemaInterface;
 use Cycle\Testing\Container\SimpleContainer;
 use Cycle\Testing\ORM\Memory;
@@ -74,6 +76,27 @@ final class ListenerProviderTest
         $provider = new ListenerProvider($orm->getSchema(), new SimpleContainer());
 
         Assert::same($provider->getListenersForEvent(self::event($orm, OnCreate::class)), []);
+    }
+
+    public function roleWithoutListenersDoesNotStopLaterRoles(): void
+    {
+        $schema = new Schema([
+            'comment' => [SchemaInterface::LISTENERS => []],
+            'post' => [SchemaInterface::LISTENERS => [AuditService::class]],
+        ]);
+        $provider = new ListenerProvider($schema, new SimpleContainer());
+
+        Assert::array($provider->getListenersForEvent(self::event(self::orm(), OnCreate::class)))->hasCount(3);
+    }
+
+    public function listenerWithoutEventsDoesNotStopLaterListeners(): void
+    {
+        $schema = new Schema([
+            'post' => [SchemaInterface::LISTENERS => [\stdClass::class, AuditService::class]],
+        ]);
+        $provider = new ListenerProvider($schema, new SimpleContainer());
+
+        Assert::array($provider->getListenersForEvent(self::event(self::orm(), OnCreate::class)))->hasCount(3);
     }
 
     private static function orm(BaseModifier ...$behaviors): ORMInterface

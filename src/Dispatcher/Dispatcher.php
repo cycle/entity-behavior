@@ -17,6 +17,14 @@ final class Dispatcher implements EventDispatcherInterface
         $this->listenerProvider = $listenerProvider;
     }
 
+    /**
+     * @template TEvent of object
+     *
+     * @param TEvent $event
+     *
+     * @return TEvent
+     */
+    #[\Override]
     public function dispatch(object $event): object
     {
         /** @var callable $listener */

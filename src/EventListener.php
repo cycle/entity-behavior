@@ -33,6 +33,7 @@ use Doctrine\Common\Annotations\Annotation\Target;
 #[\Attribute(\Attribute::TARGET_CLASS), NamedArgumentConstructor]
 final class EventListener implements SchemaModifierInterface
 {
+    /** @psalm-suppress PropertyNotSetInConstructor cycle/schema-builder sets the role through withRole() */
     private string $role;
 
     /**
@@ -43,15 +44,19 @@ final class EventListener implements SchemaModifierInterface
         private array $args = [],
     ) {}
 
+    #[\Override]
     public function compute(Registry $registry): void {}
 
+    #[\Override]
     public function render(Registry $registry): void {}
 
+    #[\Override]
     public function modifySchema(array &$schema): void
     {
         $schema[SchemaInterface::LISTENERS][] = $this->args === [] ? $this->listener : [$this->listener, $this->args];
     }
 
+    #[\Override]
     final public function withRole(string $role): static
     {
         $clone = clone $this;

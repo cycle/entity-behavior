@@ -280,6 +280,7 @@ class RegistryModifier
     }
 
     /**
+     * @param callable-array|string|null $rule
      * @param class-string<TypecastInterface> $handler
      */
     public function setTypecast(Field $field, array|string|null $rule, string $handler = Typecast::class): Field
@@ -338,10 +339,6 @@ class RegistryModifier
             return
                 $this->table->column($columnName)->getInternalType() === self::DATETIME_COLUMN ||
                 $this->fields->get($fieldName)->getType() === self::DATETIME_COLUMN;
-        }
-
-        if ($type === self::INT_COLUMN) {
-            return $this->table->column($columnName)->getType() === self::INT_COLUMN;
         }
 
         if ($type === self::UUID_COLUMN) {

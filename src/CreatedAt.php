@@ -46,6 +46,7 @@ final class CreatedAt extends BaseModifier
         $this->column = $column;
     }
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         $modifier = new RegistryModifier($registry, $this->role);
@@ -58,6 +59,7 @@ final class CreatedAt extends BaseModifier
         }
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $modifier = new RegistryModifier($registry, $this->role);
@@ -69,11 +71,13 @@ final class CreatedAt extends BaseModifier
             ->defaultValue(AbstractColumn::DATETIME_NOW);
     }
 
+    #[\Override]
     protected function getListenerClass(): string
     {
         return Listener::class;
     }
 
+    #[\Override]
     protected function getListenerArgs(): array
     {
         return [

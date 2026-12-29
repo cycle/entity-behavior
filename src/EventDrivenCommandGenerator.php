@@ -15,11 +15,15 @@ use Cycle\ORM\SchemaInterface;
 use Cycle\ORM\Transaction\CommandGenerator;
 use Cycle\ORM\Transaction\Tuple;
 use Psr\Container\ContainerInterface;
-use Psr\EventDispatcher\EventDispatcherInterface;
 
 final class EventDrivenCommandGenerator extends CommandGenerator
 {
-    private EventDispatcherInterface $eventDispatcher;
+    private Dispatcher $eventDispatcher;
+
+    /**
+     * @psalm-suppress PropertyNotSetInConstructor cycle/orm calls the store and delete hooks only inside
+     *     generate*Command(), which sets it
+     */
     private \DateTimeImmutable $timestamp;
 
     public function __construct(SchemaInterface $schema, ContainerInterface $container)
@@ -29,6 +33,7 @@ final class EventDrivenCommandGenerator extends CommandGenerator
         $this->eventDispatcher = new Dispatcher($listenerProvider);
     }
 
+    #[\Override]
     public function generateStoreCommand(ORMInterface $orm, Tuple $tuple): ?CommandInterface
     {
         $this->timestamp = new \DateTimeImmutable();
@@ -40,6 +45,7 @@ final class EventDrivenCommandGenerator extends CommandGenerator
         return $command;
     }
 
+    #[\Override]
     public function generateDeleteCommand(ORMInterface $orm, Tuple $tuple): ?CommandInterface
     {
         $this->timestamp = new \DateTimeImmutable();
@@ -51,6 +57,7 @@ final class EventDrivenCommandGenerator extends CommandGenerator
         return $command;
     }
 
+    #[\Override]
     protected function storeEntity(ORMInterface $orm, Tuple $tuple, bool $isNew): ?CommandInterface
     {
         $role = $tuple->node->getRole();
@@ -70,6 +77,7 @@ final class EventDrivenCommandGenerator extends CommandGenerator
     /**
      * @param non-empty-string $parentRole
      */
+    #[\Override]
     protected function generateParentStoreCommand(
         ORMInterface $orm,
         Tuple $tuple,
@@ -91,6 +99,7 @@ final class EventDrivenCommandGenerator extends CommandGenerator
         return $event->command;
     }
 
+    #[\Override]
     protected function deleteEntity(ORMInterface $orm, Tuple $tuple): ?CommandInterface
     {
         $role = $tuple->node->getRole();

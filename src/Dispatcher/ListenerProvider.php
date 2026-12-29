@@ -32,6 +32,7 @@ final class ListenerProvider implements ListenerProviderInterface
         $this->configure($schema, new Injector($container));
     }
 
+    #[\Override]
     public function getListenersForEvent(object $event): iterable
     {
         \assert($event instanceof MapperEvent);
@@ -122,6 +123,7 @@ final class ListenerProvider implements ListenerProviderInterface
         $events = $listener->getEventsList();
         foreach ($events as $event) {
             // validate
+            /** @psalm-suppress DocblockTypeContradiction An implementation outside this package may break the contract */
             if (!\is_array($event) || \array_keys($event) !== [0, 1]) {
                 throw new RuntimeException(
                     \sprintf(
@@ -158,14 +160,13 @@ final class ListenerProvider implements ListenerProviderInterface
             foreach ($method->getAttributes(Listen::class) as $attribute) {
                 try {
                     $listen = $attribute->newInstance();
-                    \assert($listen instanceof Listen);
                 } catch (\Throwable $e) {
                     throw new RuntimeException(\sprintf(
                         "Cann't instantiate attribute %s in the %s::%s method.",
                         Listen::class,
                         $class,
                         $method->getName(),
-                    ), 0, $e);
+                    ), previous: $e);
                 }
                 $result[] = [$listen->event, $method->getName()];
             }

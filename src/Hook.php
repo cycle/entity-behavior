@@ -44,11 +44,13 @@ final class Hook extends BaseModifier
         }
     }
 
+    #[\Override]
     protected function getListenerClass(): string
     {
         return Listener::class;
     }
 
+    #[\Override]
     #[ArrayShape(['callable' => 'callable', 'events' => 'array'])]
     protected function getListenerArgs(): array
     {

@@ -38,4 +38,13 @@ final class BaseModifierTest
 
         Assert::notSame($modifier->withRole('post'), $modifier);
     }
+
+    public function testEventListenerKeepsListenersAlreadyInSchema(): void
+    {
+        $schema = [SchemaInterface::LISTENERS => [AuditService::class]];
+
+        (new EventListener(PostService::class))->modifySchema($schema);
+
+        Assert::same($schema, [SchemaInterface::LISTENERS => [AuditService::class, PostService::class]]);
+    }
 }

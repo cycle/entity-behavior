@@ -48,6 +48,7 @@ final class UpdatedAt extends BaseModifier
         $this->column = $column;
     }
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         $modifier = new RegistryModifier($registry, $this->role);
@@ -58,6 +59,7 @@ final class UpdatedAt extends BaseModifier
         }
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $modifier = new RegistryModifier($registry, $this->role);
@@ -71,11 +73,13 @@ final class UpdatedAt extends BaseModifier
         );
     }
 
+    #[\Override]
     protected function getListenerClass(): string
     {
         return Listener::class;
     }
 
+    #[\Override]
     protected function getListenerArgs(): array
     {
         return [
