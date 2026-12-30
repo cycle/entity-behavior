@@ -48,6 +48,7 @@ final class SoftDelete extends BaseModifier
         $this->column = $column;
     }
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         $modifier = new RegistryModifier($registry, $this->role);
@@ -59,6 +60,7 @@ final class SoftDelete extends BaseModifier
         }
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $modifier = new RegistryModifier($registry, $this->role);
@@ -69,11 +71,13 @@ final class SoftDelete extends BaseModifier
             ->nullable(true);
     }
 
+    #[\Override]
     protected function getListenerClass(): string
     {
         return Listener::class;
     }
 
+    #[\Override]
     protected function getListenerArgs(): array
     {
         return [

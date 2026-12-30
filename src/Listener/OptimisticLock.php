@@ -80,12 +80,14 @@ final class OptimisticLock
 
     private function lock(Node $node, State $state, ScopeCarrierInterface $command): WrappedStoreCommand
     {
+        /** @var mixed $nodeValue */
         $nodeValue = $state->getTransactionData()[$this->field] ?? throw new OptimisticLockException(
             \sprintf('The field %s.%s is not set.', $node->getRole(), $this->field),
         );
 
         // Process known rule
         if ($this->isKnownRule) {
+            /** @var mixed $stateValue */
             $stateValue = $state->getData()[$this->field];
 
             // Check diff between original and current values

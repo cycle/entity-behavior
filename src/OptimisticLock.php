@@ -65,6 +65,7 @@ final class OptimisticLock extends BaseModifier
         $this->column = $column;
     }
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         $modifier = new RegistryModifier($registry, $this->role);
@@ -75,6 +76,7 @@ final class OptimisticLock extends BaseModifier
         }
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $this->column = (new RegistryModifier($registry, $this->role))
@@ -84,11 +86,13 @@ final class OptimisticLock extends BaseModifier
         $this->addField($registry);
     }
 
+    #[\Override]
     protected function getListenerClass(): string
     {
         return Listener::class;
     }
 
+    #[\Override]
     #[ArrayShape(['field' => 'string', 'rule' => 'null|string'])]
     protected function getListenerArgs(): array
     {

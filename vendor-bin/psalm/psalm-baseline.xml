@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.11.0@9e0d0f88bc0a4233357a9aeb4b32da060644e196">
-  <file src="src/CreatedAt.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[CreatedAt]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
+<files psalm-version="7.58.0@efe7d3f0782eee44f492459d9762e5baec21a38b">
   <file src="src/Dispatcher/ListenerProvider.php">
-    <DocblockTypeContradiction>
-      <code><![CDATA[!\is_array($event)]]></code>
-    </DocblockTypeContradiction>
     <MixedArgument>
       <code><![CDATA[$arguments]]></code>
       <code><![CDATA[$definition]]></code>
@@ -22,9 +14,6 @@
       <code><![CDATA[$arguments]]></code>
       <code><![CDATA[$role]]></code>
     </MixedAssignment>
-    <RedundantConditionGivenDocblockType>
-      <code><![CDATA[\assert($listen instanceof Listen)]]></code>
-    </RedundantConditionGivenDocblockType>
   </file>
   <file src="src/Event/Mapper/Command/OnCreate.php">
     <PropertyNotSetInConstructor>
@@ -41,45 +30,16 @@
       <code><![CDATA[OnUpdate]]></code>
     </PropertyNotSetInConstructor>
   </file>
-  <file src="src/EventDrivenCommandGenerator.php">
-    <MixedReturnStatement>
-      <code><![CDATA[$event->command]]></code>
-      <code><![CDATA[$event->command]]></code>
-      <code><![CDATA[$event->command]]></code>
-    </MixedReturnStatement>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[$timestamp]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
   <file src="src/EventListener.php">
     <MixedArrayAssignment>
       <code><![CDATA[$schema[SchemaInterface::LISTENERS][]]]></code>
     </MixedArrayAssignment>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[$role]]></code>
-    </PropertyNotSetInConstructor>
   </file>
   <file src="src/Exception/OptimisticLock/ChangedVersionException.php">
     <MixedArgument>
       <code><![CDATA[$new]]></code>
       <code><![CDATA[$old]]></code>
     </MixedArgument>
-  </file>
-  <file src="src/Hook.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[Hook]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
-  <file src="src/Listener/OptimisticLock.php">
-    <MixedAssignment>
-      <code><![CDATA[$nodeValue]]></code>
-      <code><![CDATA[$stateValue]]></code>
-    </MixedAssignment>
-  </file>
-  <file src="src/OptimisticLock.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[OptimisticLock]]></code>
-    </PropertyNotSetInConstructor>
   </file>
   <file src="src/Schema/BaseModifier.php">
     <MixedArrayAssignment>
@@ -102,18 +62,5 @@
       <code><![CDATA[$columnName]]></code>
       <code><![CDATA[$columnName]]></code>
     </ArgumentTypeCoercion>
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[$rule]]></code>
-    </MixedArgumentTypeCoercion>
-  </file>
-  <file src="src/SoftDelete.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[SoftDelete]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
-  <file src="src/UpdatedAt.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[UpdatedAt]]></code>
-    </PropertyNotSetInConstructor>
   </file>
 </files>
