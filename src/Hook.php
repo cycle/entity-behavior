@@ -23,7 +23,7 @@ use JetBrains\PhpStorm\ArrayShape;
  * @NamedArgumentConstructor()
  * @Target({"CLASS"})
  */
-#[\Attribute(\Attribute::TARGET_CLASS), NamedArgumentConstructor]
+#[\Attribute(\Attribute::TARGET_CLASS | \Attribute::IS_REPEATABLE), NamedArgumentConstructor]
 final class Hook extends BaseModifier
 {
     /** @var callable */
