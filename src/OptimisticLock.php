@@ -58,7 +58,7 @@ final class OptimisticLock extends BaseModifier
     public function __construct(
         private string $field = 'version',
         ?string $column = null,
-        /** @Enum({"microtime", "random-string", "increment", "datetime"}) */
+        /** @Enum({"microtime", "random-string", "increment", "datetime", "manual"}) */
         #[ExpectedValues(valuesFromClass: self::class)]
         private ?string $rule = null,
     ) {
@@ -162,6 +162,19 @@ final class OptimisticLock extends BaseModifier
                     $this->field,
                     GeneratedField::BEFORE_INSERT | GeneratedField::BEFORE_UPDATE,
                 );
+                break;
+            case self::RULE_MANUAL:
+                if (!$fields->has($this->field)) {
+                    throw new BehaviorCompilationException(
+                        \sprintf(
+                            'The `%s.%s` field must be declared to use the `%s` rule of the %s behavior.',
+                            $this->role,
+                            $this->field,
+                            self::RULE_MANUAL,
+                            self::class,
+                        ),
+                    );
+                }
                 break;
             default:
                 throw new BehaviorCompilationException(

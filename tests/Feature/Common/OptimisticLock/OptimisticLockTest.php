@@ -11,6 +11,7 @@ use Cycle\ORM\Entity\Behavior\OptimisticLock;
 use Cycle\ORM\Entity\Behavior\Tests\Fixtures\OptimisticLock\Article;
 use Cycle\ORM\Entity\Behavior\Tests\Fixtures\OptimisticLock\Comment;
 use Cycle\ORM\Entity\Behavior\Tests\Fixtures\OptimisticLock\Item;
+use Cycle\ORM\Entity\Behavior\Tests\Fixtures\OptimisticLock\ManualRule;
 use Cycle\ORM\Entity\Behavior\Tests\Fixtures\OptimisticLock\News;
 use Cycle\ORM\Entity\Behavior\Tests\Fixtures\OptimisticLock\Note;
 use Cycle\ORM\Entity\Behavior\Tests\Fixtures\OptimisticLock\Page;
@@ -136,6 +137,51 @@ final class OptimisticLockTest extends SchemaTestCase
         $field = $this->registry->getEntity(Item::class)->getFields()->get('revision');
 
         Assert::same($field->getGenerated(), GeneratedField::BEFORE_INSERT | GeneratedField::BEFORE_UPDATE);
+    }
+
+    #[Test]
+    public function testManualRuleKeepsDeclaredColumn(): void
+    {
+        $entity = $this->registry->getEntity(ManualRule::class);
+        $column = $this->registry->getTableSchema($entity)->column('revision_field');
+
+        Assert::same($entity->getFields()->count(), 2);
+        Assert::same($entity->getFields()->get('revision')->getType(), 'string(64)');
+        Assert::null($entity->getFields()->get('revision')->getGenerated());
+        Assert::same($column->getSize(), 64);
+        Assert::true($column->isNullable());
+        Assert::same($this->schema->define(ManualRule::class, SchemaInterface::LISTENERS), [
+            [Listener::class, ['field' => 'revision', 'rule' => Listener::RULE_MANUAL]],
+        ]);
+    }
+
+    #[Test]
+    public function testComputeKeepsDeclaredFieldWithManualRule(): void
+    {
+        $this->computeWithTokenizer(self::tokenizer());
+
+        $fields = $this->registry->getEntity(ManualRule::class)->getFields();
+
+        Assert::same($fields->count(), 2);
+        Assert::null($fields->get('revision')->getGenerated());
+    }
+
+    #[Test]
+    public function testManualRuleRequiresDeclaredField(): never
+    {
+        $registry = new Registry($this->dbal);
+        $entity = (new Entity())->setRole('post');
+        $registry->register($entity);
+        $registry->linkTable($entity, 'default', 'posts');
+
+        Expect::exception(BehaviorCompilationException::class)->withMessage(
+            \sprintf(
+                'The `post.version` field must be declared to use the `manual` rule of the %s behavior.',
+                OptimisticLock::class,
+            ),
+        );
+
+        (new OptimisticLock(rule: OptimisticLock::RULE_MANUAL))->withRole('post')->render($registry);
     }
 
     #[Test]
