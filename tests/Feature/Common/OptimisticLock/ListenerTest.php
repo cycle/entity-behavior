@@ -175,6 +175,40 @@ final class ListenerTest extends ListenerTestCase
         (new Transaction($orm2))->persist($data2)->run();
     }
 
+    #[Test]
+    public function testManualVersionLock(): void
+    {
+        $this->withLocks([[OptimisticLock::class, ['field' => 'versionCustom', 'rule' => OptimisticLock::RULE_MANUAL]]]);
+        $comment = new Comment();
+        $comment->content = 'test';
+        $comment->versionInt = 1;
+        $comment->versionStr = 'str';
+        $comment->versionMicrotime = 'microtime';
+        $comment->versionDatetime = new \DateTimeImmutable();
+        $comment->versionCustom = 1;
+        $this->save($comment);
+
+        $orm = $this->orm->with(heap: new Heap());
+        $orm2 = $this->orm->with(heap: new Heap());
+
+        $data1 = (new Select($orm, Comment::class))->fetchOne();
+        $data2 = (new Select($orm2, Comment::class))->fetchOne();
+
+        $data1->content = 'changed';
+        $data1->versionCustom = 2;
+        $data2->content = 'changed2';
+        $data2->versionCustom = 2;
+
+        (new Transaction($orm))->persist($data1)->run();
+
+        $stored = (new Select($this->orm->with(heap: new Heap()), Comment::class))->fetchOne();
+        Assert::same($stored->content, 'changed');
+        Assert::same($stored->versionCustom, 2);
+
+        Expect::exception(RecordIsLockedException::class)->withMessageContaining('The `comment` record is locked.');
+        (new Transaction($orm2))->persist($data2)->run();
+    }
+
     #[BeforeTest]
     protected function setUp(): void
     {
