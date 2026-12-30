@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.8.1](https://github.com/cycle/entity-behavior/compare/1.8.0...1.8.1) (2026-12-30)
+
+
+### Documentation
+
+* point CONTRIBUTING to the live Discord invite and the security policy ([7149f6a](https://github.com/cycle/entity-behavior/commit/7149f6a3381eaf5ab9645fa6507dc6afb862ccb4))
+
+
+### Dependencies
+
+* require cycle/testing ^1.0 ([64aa55c](https://github.com/cycle/entity-behavior/commit/64aa55c4b08f52e2550c89feff6787ec8a1b9da3))
+
+
+### Code Refactoring
+
+* add #[\Override] and work through the Psalm baseline ([#71](https://github.com/cycle/entity-behavior/issues/71)) ([4c86757](https://github.com/cycle/entity-behavior/commit/4c86757731f4c6341fbe654d7fcb6d0de36359ac))
+
 ## [1.8.0](https://github.com/cycle/entity-behavior/compare/1.7.1...1.8.0) (2026-11-21)
 
 
