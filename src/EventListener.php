@@ -30,7 +30,7 @@ use Doctrine\Common\Annotations\Annotation\Target;
  * @NamedArgumentConstructor()
  * @Target({"CLASS"})
  */
-#[\Attribute(\Attribute::TARGET_CLASS), NamedArgumentConstructor]
+#[\Attribute(\Attribute::TARGET_CLASS | \Attribute::IS_REPEATABLE), NamedArgumentConstructor]
 final class EventListener implements SchemaModifierInterface
 {
     /** @psalm-suppress PropertyNotSetInConstructor cycle/schema-builder sets the role through withRole() */
